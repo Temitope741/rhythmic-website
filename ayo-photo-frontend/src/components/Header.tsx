@@ -1,24 +1,32 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Camera, Menu, X } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
+  // Scrolls to a section on the target page. From any other page it navigates
+  // there first; App.tsx's ScrollToTop then scrolls to the #hash once rendered.
   const scrollToSection = (sectionId: string, path: string = '/') => {
     if (location.pathname !== path) {
-      // If we're not on the target page, navigate there first
-      window.location.href = `${path}#${sectionId}`;
+      navigate({ pathname: path, hash: `#${sectionId}` });
     } else {
-      // If we're on the same page, scroll to section
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+      const el = document.getElementById(sectionId);
+      if (el) {
+        // 72px leaves room for the fixed navbar
+        const top = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
       }
     }
     setIsMenuOpen(false);
   };
+
+  const linkClass = (path: string) =>
+    `transition-colors font-medium ${
+      location.pathname === path ? 'text-amber-600' : 'text-gray-700 hover:text-gray-900'
+    }`;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
@@ -30,13 +38,14 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
-            <button 
+          <nav className="hidden md:flex items-center space-x-8">
+            <button
               onClick={() => scrollToSection('home', '/')}
               className="text-gray-700 hover:text-gray-900 transition-colors font-medium"
-            >    Home
+            >
+              Home
             </button>
-            {/* <Link 
+            {/* <Link
               to="/about"
               className="text-gray-700 hover:text-gray-900 transition-colors font-medium"
             >
@@ -65,6 +74,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
             className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -75,13 +86,13 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-100">
             <nav className="flex flex-col space-y-4">
-              <button 
+              <button
                 onClick={() => scrollToSection('home', '/')}
                 className="text-gray-700 hover:text-gray-900 transition-colors font-medium text-left"
               >
                 Home
               </button>
-              {/* <Link  
+              {/* <Link
                 to="/about"
                 onClick={() => setIsMenuOpen(false)}
                 className="text-gray-700 hover:text-gray-900 transition-colors font-medium text-left"
@@ -98,11 +109,11 @@ const Header = () => {
               <Link  
                 to="/services"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-gray-700 hover:text-gray-900 transition-colors font-medium text-left"
+                className={`${linkClass('/services')} text-left`}
               >
                 Services
               </Link>
-              <button 
+              <button
                 onClick={() => scrollToSection('contact', '/')}
                 className="bg-gray-800 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition-colors font-medium w-fit"
               >

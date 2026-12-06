@@ -5,6 +5,8 @@ import heroSrc from '../assets/ayoshot.jpg?w=1280&format=webp&quality=75';
 import heroMeta from '../assets/ayoshot.jpg?w=64&format=webp&as=metadata';
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
