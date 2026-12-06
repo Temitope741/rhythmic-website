@@ -26,7 +26,7 @@ const Header = () => {
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
             <Camera className="w-8 h-8 text-gray-800" />
-            <span className="text-xl font-bold text-gray-800">Ayomide Babs</span>
+            <span className="text-xl font-bold text-gray-800">Rhythmic Shot</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -42,12 +42,12 @@ const Header = () => {
             >
               About
             </Link> */}
-            <button 
-              onClick={() => scrollToSection('portfolio', '/')}
+            <Link
+              to="/archive"
               className="text-gray-700 hover:text-gray-900 transition-colors font-medium"
             >
-              Portfolio
-            </button>
+              R.Archive
+            </Link>
            <Link
               to="/services"
               className="text-gray-700 hover:text-gray-900 transition-colors font-medium"
@@ -88,12 +88,13 @@ const Header = () => {
               >
                 About
               </Link>*/}
-              <button 
-                onClick={() => scrollToSection('portfolio', '/')}
+              <Link
+                to="/archive"
+                onClick={() => setIsMenuOpen(false)}
                 className="text-gray-700 hover:text-gray-900 transition-colors font-medium text-left"
               >
                 Portfolio
-              </button>
+              </Link>
               <Link  
                 to="/services"
                 onClick={() => setIsMenuOpen(false)}
