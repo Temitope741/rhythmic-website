@@ -124,7 +124,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div>
+                    <div>
                 <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
                   Phone Number
                 </label>
@@ -132,7 +132,7 @@ const Contact = () => {
                   type="tel"
                   name="phone"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"
-                  placeholder="(555) 123-4567"
+                  placeholder="+234 803 123 4567"
                   disabled={isSubmitting}
                 />
               </div>
