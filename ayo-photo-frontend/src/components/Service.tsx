@@ -8,11 +8,11 @@ const Services = () => {
   const [active, setActive] = useState(0);
 
   const services = [
-    {
+      {
       icon: Heart,
-      title: 'Wedding Photography',
-      description: 'Complete wedding day coverage from preparation to reception',
-      features: [ 'Edited photos', 'Online gallery', 'Print release'],
+      title: 'Lifestyle Photography',
+      description: 'Authentic, beautifully captured moments that tell your story and reflect your everyday life.',
+      features: ['Professionally edited photos', 'Online gallery', 'Print release'],
       aperture: 0.85,
     },
     {
