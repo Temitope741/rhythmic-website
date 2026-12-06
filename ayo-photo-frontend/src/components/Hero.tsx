@@ -40,7 +40,7 @@ const Hero = () => {
           <span className="block text-amber-300">Beautiful Moments</span>
         </h1>
         <p className="text-xl sm:text-2xl mb-8 max-w-2xl mx-auto leading-relaxed text-gray-200">
-          Professional photography services for weddings, portraits, events, and commercial projects.
+          Professional photography services for lifestyle, portraits, events, and commercial projects.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <button
